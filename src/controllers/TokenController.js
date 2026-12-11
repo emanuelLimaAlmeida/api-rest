@@ -32,7 +32,7 @@ class TokenController {
 
     return res.json({
       mensagem: 'usuario logado',
-      touken: token,
+      token_jwt: token,
     });
   }
 }
