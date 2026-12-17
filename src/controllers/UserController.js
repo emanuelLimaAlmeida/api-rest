@@ -59,16 +59,15 @@ class UserController {
 
   async delete(req, res) {
     try {
-      const user = await User.findByPk(req.userId);
-
       if (!req.userId) {
-        return res.json(400).json({
+        return res.status(400).json({
           errors: ['id não enviado'],
         });
       }
+      const user = await User.findByPk(req.userId);
 
       if (!user) {
-        return res.json(400).json({
+        return res.status(404).json({
           errors: ['usuário não existe'],
         });
       }
